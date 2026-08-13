@@ -278,7 +278,7 @@ export default function Home() {
           </div>
           <div className="timer-card-footer">
             <span>{status === "running" ? "維持節奏，呼吸放慢" : status === "complete" ? "準備好就開始下一組" : "選擇休息時間"}</span>
-            {status === "running" && active ? <span>結束於 {new Date(active.endsAt).toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" })}</span> : <span>離線也能使用</span>}
+            {status === "running" && active ? <span>結束於 {new Date(active.endsAt).toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" })}</span> : null}
           </div>
         </section>
 

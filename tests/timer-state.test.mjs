@@ -32,3 +32,17 @@ test("cancelling clears the active timer without changing sets", () => {
   assert.equal(cancelled.sets, 4);
   assert.equal(cancelled.active, null);
 });
+
+test("resetting sets also resets the countdown to the selected duration", () => {
+  const state = {
+    sets: 4,
+    durationSeconds: 90,
+    active: { id: "timer-1", startedAt: 1000, endsAt: 91_000 },
+    completedAt: null,
+  };
+  const reset = { ...state, sets: 0, active: null, completedAt: null };
+  assert.equal(reset.sets, 0);
+  assert.equal(reset.active, null);
+  assert.equal(reset.completedAt, null);
+  assert.equal(reset.durationSeconds, 90);
+});

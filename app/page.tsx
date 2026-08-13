@@ -208,12 +208,17 @@ export default function Home() {
     saveState(next);
   }, [active, platform, stored]);
 
-  const resetSets = useCallback(() => {
+  const resetSets = useCallback(async () => {
     if (stored.sets > 0 && !window.confirm("要將目前組數歸零嗎？")) return;
-    const next = { ...stored, sets: 0 };
+    if (active) {
+      await platform.cancelCountdown(active.id);
+    }
+    const next = { ...stored, sets: 0, active: null, completedAt: null };
     setStored(next);
+    setStatus("idle");
+    setNow(Date.now());
     saveState(next);
-  }, [stored]);
+  }, [active, platform, stored]);
 
   const submitCustom = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -313,7 +318,7 @@ export default function Home() {
           <button className="secondary-button" disabled={status !== "running"} onClick={() => void cancelCountdown()} type="button">
             <span className="button-icon pause-icon" aria-hidden="true">■</span> 取消倒數
           </button>
-          <button className="reset-button" onClick={resetSets} type="button">
+          <button className="reset-button" onClick={() => void resetSets()} type="button">
             <span className="button-icon reset-icon" aria-hidden="true">↻</span> 組數 Reset
           </button>
         </section>

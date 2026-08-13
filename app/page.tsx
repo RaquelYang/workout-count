@@ -87,12 +87,50 @@ function createInitialState(): StoredState {
   };
 }
 
-function playCompletionAlert() {
+let alertAudioContext: AudioContext | null = null;
+
+function getAlertAudioContext() {
   try {
     const AudioContextClass = window.AudioContext ||
       (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!AudioContextClass) return;
-    const context = new AudioContextClass();
+    if (!AudioContextClass) return null;
+    alertAudioContext ??= new AudioContextClass();
+    return alertAudioContext;
+  } catch {
+    return null;
+  }
+}
+
+function unlockAlertAudio() {
+  const context = getAlertAudioContext();
+  if (context?.state === "suspended") void context.resume();
+}
+
+function playCountdownAlert() {
+  try {
+    const context = getAlertAudioContext();
+    if (!context) return;
+    const now = context.currentTime;
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.value = 740;
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.14, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+    oscillator.connect(gain);
+    gain.connect(context.destination);
+    oscillator.start(now);
+    oscillator.stop(now + 0.16);
+  } catch {
+    // Audio is a progressive enhancement and may be blocked by browser policy.
+  }
+}
+
+function playCompletionAlert() {
+  try {
+    const context = getAlertAudioContext();
+    if (!context) return;
     const now = context.currentTime;
     [0, 0.2, 0.4].forEach((offset) => {
       const oscillator = context.createOscillator();
@@ -107,7 +145,6 @@ function playCompletionAlert() {
       oscillator.start(now + offset);
       oscillator.stop(now + offset + 0.18);
     });
-    window.setTimeout(() => void context.close(), 900);
   } catch {
     // Audio is a progressive enhancement and may be blocked by browser policy.
   }
@@ -126,6 +163,7 @@ export default function Home() {
   const [customSeconds, setCustomSeconds] = useState("00");
   const [isReady, setIsReady] = useState(false);
   const completionHandled = useRef(false);
+  const countdownAlertSeconds = useRef<Set<number>>(new Set());
 
   const active = stored.active;
   const remainingSeconds = active ? Math.max(0, (active.endsAt - now) / 1000) : 0;
@@ -158,6 +196,15 @@ export default function Home() {
     const interval = window.setInterval(() => {
       const currentNow = Date.now();
       setNow(currentNow);
+      const remainingWholeSeconds = Math.ceil((active.endsAt - currentNow) / 1000);
+      if (
+        remainingWholeSeconds >= 1 &&
+        remainingWholeSeconds <= 3 &&
+        !countdownAlertSeconds.current.has(remainingWholeSeconds)
+      ) {
+        countdownAlertSeconds.current.add(remainingWholeSeconds);
+        playCountdownAlert();
+      }
       if (active.endsAt > currentNow) return;
       const completedAt = currentNow;
       const next = { ...stored, active: null, completedAt };
@@ -173,7 +220,10 @@ export default function Home() {
   }, [active, isReady, status, stored]);
 
   useEffect(() => {
-    if (status === "running") completionHandled.current = false;
+    if (status === "running") {
+      completionHandled.current = false;
+      countdownAlertSeconds.current.clear();
+    }
   }, [status]);
 
   useEffect(() => {
@@ -184,6 +234,7 @@ export default function Home() {
 
   const startCountdown = useCallback(async (seconds: number) => {
     if (!isReady || status === "running" || !isValidSeconds(seconds)) return;
+    unlockAlertAudio();
     const startedAt = Date.now();
     const nextActive = await platform.startCountdown({ durationSeconds: seconds, startedAt });
     const next = {

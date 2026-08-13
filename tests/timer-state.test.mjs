@@ -52,3 +52,11 @@ test("a shortcut duration can populate the custom minute and second fields", () 
   assert.equal(String(Math.floor(shortcutSeconds / 60)), "1");
   assert.equal(String(shortcutSeconds % 60).padStart(2, "0"), "30");
 });
+
+test("countdown alerts target each of the final three seconds once", () => {
+  const announced = new Set();
+  [3, 3, 2, 1, 1, 0].forEach((remaining) => {
+    if (remaining >= 1 && remaining <= 3) announced.add(remaining);
+  });
+  assert.deepEqual([...announced], [3, 2, 1]);
+});

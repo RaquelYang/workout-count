@@ -40,7 +40,7 @@ button:disabled { cursor: not-allowed; opacity: .42; }
 }
 
 .app-shell { width: min(100%, 720px); margin: 0 auto; }
-.topbar, .hero-copy, .timer-card-topline, .timer-card-footer, .section-heading, .action-row, .app-footer { display: flex; align-items: center; justify-content: space-between; }
+.topbar, .hero-copy, .timer-card-topline, .timer-card-footer, .section-heading, .action-row { display: flex; align-items: center; justify-content: space-between; }
 .topbar { min-height: 42px; }
 .brand-lockup { display: flex; align-items: center; gap: 10px; }
 .brand-mark { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--accent); border-radius: 50%; color: var(--accent); font-size: 18px; line-height: 1; }
@@ -98,8 +98,6 @@ h2 { margin-bottom: 0; font-size: 22px; letter-spacing: -.04em; }
 .reset-button { flex: 1; border: 1px solid rgba(243,165,111,.32); background: rgba(243,165,111,.06); color: var(--warm); }
 .button-icon { font-size: 11px; }
 .reset-icon { font-size: 17px; line-height: 0; }
-.app-footer { justify-content: center; flex-wrap: wrap; gap: 9px; margin-top: 34px; color: var(--subtle); font-size: 10px; }
-.footer-separator { color: var(--line); }
 
 @media (max-width: 460px) {
   .rest-app { padding-left: 15px; padding-right: 15px; }

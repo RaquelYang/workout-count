@@ -327,11 +327,6 @@ export default function Home() {
           </button>
         </section>
 
-        <footer className="app-footer">
-          <span>資料只儲存在這台裝置</span>
-          <span className="footer-separator" aria-hidden="true">•</span>
-          <span>背景回來會自動校正時間</span>
-        </footer>
       </div>
     </main>
   );

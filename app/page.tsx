@@ -311,7 +311,7 @@ export default function Home() {
               <span>秒數</span>
               <input aria-label="自訂秒數" disabled={status === "running" || !isReady} inputMode="numeric" max="59" min="0" onChange={(event) => setCustomSeconds(event.target.value.replace(/\D/g, "").slice(0, 2))} type="text" value={customSeconds} />
             </label>
-            <button className="start-button" disabled={status === "running" || !isReady} type="submit">開始休息 <span aria-hidden="true">↗</span></button>
+            <button className="start-button" disabled={status === "running" || !isReady} type="submit">開始休息</button>
           </form>
           <p className="range-note">可設定 1 秒至 99 分 59 秒，每次開始休息會自動記一組。</p>
         </section>

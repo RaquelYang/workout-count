@@ -288,7 +288,6 @@ export default function Home() {
               <p className="section-kicker">QUICK REST</p>
               <h2>常用時間</h2>
             </div>
-            <span className="section-hint">點擊立即開始</span>
           </div>
           <div className="shortcut-grid">
             {SHORTCUTS.map((seconds) => (

@@ -77,7 +77,6 @@ h1 { margin-bottom: 8px; font-size: clamp(38px, 9vw, 64px); font-weight: 800; le
 .section-heading { align-items: end; margin-bottom: 15px; }
 .section-kicker { margin-bottom: 7px; color: var(--muted); }
 h2 { margin-bottom: 0; font-size: 22px; letter-spacing: -.04em; }
-.section-hint { color: var(--subtle); font-size: 11px; }
 .shortcut-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .shortcut-button { min-height: 72px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--muted); cursor: pointer; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
 .shortcut-button:hover:not(:disabled), .shortcut-button.selected { border-color: var(--accent); background: rgba(197,245,106,.08); color: var(--accent-soft); transform: translateY(-2px); }

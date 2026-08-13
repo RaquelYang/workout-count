@@ -274,7 +274,6 @@ export default function Home() {
             <div className="timer-display" role="timer" aria-live="polite" aria-atomic="true">
               {formatTime(displaySeconds)}
             </div>
-            <div className="timer-unit">MIN : SEC</div>
           </div>
           <div className="timer-card-footer">
             <span>{status === "running" ? "維持節奏，呼吸放慢" : status === "complete" ? "準備好就開始下一組" : "選擇休息時間"}</span>

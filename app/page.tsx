@@ -303,7 +303,7 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="custom-divider"><span>或自訂時間</span></div>
+          <div className="custom-divider"><span>自訂時間</span></div>
           <form className="custom-form" onSubmit={submitCustom}>
             <label>
               <span>分鐘</span>

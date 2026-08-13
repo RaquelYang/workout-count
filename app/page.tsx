@@ -239,7 +239,11 @@ export default function Home() {
       <div className="app-shell">
         <header className="topbar">
           <div className="brand-lockup" aria-label="休息倒數">
-            <span className="brand-mark" aria-hidden="true">↗</span>
+            <span className="brand-mark dumbbell-mark" aria-hidden="true">
+              <span className="dumbbell-bar" />
+              <span className="dumbbell-weight weight-left" />
+              <span className="dumbbell-weight weight-right" />
+            </span>
             <span>
               <span className="brand-name">REST</span>
               <span className="brand-subtitle">訓練間歇</span>

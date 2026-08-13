@@ -43,7 +43,12 @@ button:disabled { cursor: not-allowed; opacity: .42; }
 .topbar, .hero-copy, .timer-card-topline, .timer-card-footer, .section-heading, .action-row, .app-footer { display: flex; align-items: center; justify-content: space-between; }
 .topbar { min-height: 42px; }
 .brand-lockup { display: flex; align-items: center; gap: 10px; }
-.brand-mark { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--accent); border-radius: 50%; color: var(--accent); font-size: 18px; line-height: 1; transform: rotate(12deg); }
+.brand-mark { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--accent); border-radius: 50%; color: var(--accent); font-size: 18px; line-height: 1; }
+.dumbbell-mark { position: relative; }
+.dumbbell-bar { position: absolute; left: 7px; top: 12px; width: 14px; height: 2px; border-radius: 99px; background: var(--accent); }
+.dumbbell-weight { position: absolute; top: 8px; width: 3px; height: 10px; border-radius: 99px; background: var(--accent); box-shadow: 4px 0 0 var(--accent); }
+.weight-left { left: 5px; }
+.weight-right { right: 5px; transform: scaleX(-1); }
 .brand-name { display: block; font-size: 12px; font-weight: 800; letter-spacing: .22em; }
 .brand-subtitle { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; letter-spacing: .12em; }
 .local-pill { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); padding: 7px 10px; font-size: 10px; letter-spacing: .08em; }

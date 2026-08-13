@@ -9,7 +9,7 @@ import {
 
 const STORAGE_KEY = "rest-countdown-state";
 const STORAGE_VERSION = 1;
-const SHORTCUTS = [30, 60, 90, 120];
+const SHORTCUTS = [60, 90, 120, 150];
 const MIN_SECONDS = 1;
 const MAX_SECONDS = 99 * 60 + 59;
 

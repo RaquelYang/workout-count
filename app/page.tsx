@@ -196,6 +196,8 @@ export default function Home() {
     setStored(next);
     setStatus("running");
     setNow(startedAt);
+    setCustomMinutes(String(Math.floor(seconds / 60)));
+    setCustomSeconds(String(seconds % 60).padStart(2, "0"));
     saveState(next);
   }, [isReady, platform, status, stored]);
 

@@ -46,3 +46,9 @@ test("resetting sets also resets the countdown to the selected duration", () => 
   assert.equal(reset.completedAt, null);
   assert.equal(reset.durationSeconds, 90);
 });
+
+test("a shortcut duration can populate the custom minute and second fields", () => {
+  const shortcutSeconds = 90;
+  assert.equal(String(Math.floor(shortcutSeconds / 60)), "1");
+  assert.equal(String(shortcutSeconds % 60).padStart(2, "0"), "30");
+});

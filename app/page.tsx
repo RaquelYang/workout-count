@@ -317,7 +317,6 @@ export default function Home() {
             </label>
             <button className="start-button" disabled={status === "running" || !isReady} type="submit">開始休息</button>
           </form>
-          <p className="range-note">可設定 1 秒至 99 分 59 秒，每次開始休息會自動記一組。</p>
         </section>
 
         <section className="action-row" aria-label="計時器操作">

@@ -92,7 +92,6 @@ h2 { margin-bottom: 0; font-size: 22px; letter-spacing: -.04em; }
 .time-colon { padding-bottom: 14px; color: var(--subtle); font-size: 22px; }
 .start-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; flex: 1.55; border: 1px solid var(--accent); border-radius: 12px; background: var(--accent); color: #111a10; cursor: pointer; font-size: 14px; font-weight: 800; }
 .start-button span { font-size: 18px; transform: rotate(0deg); }
-.range-note { margin: 13px 2px 0; color: var(--subtle); font-size: 10px; }
 
 .action-row { gap: 10px; margin-top: 22px; }
 .secondary-button, .reset-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border-radius: 12px; cursor: pointer; font-size: 12px; font-weight: 700; }

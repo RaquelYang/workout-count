@@ -103,7 +103,7 @@ function getAlertAudioContext() {
 
 function unlockAlertAudio() {
   const context = getAlertAudioContext();
-  if (context?.state === "suspended") void context.resume();
+  if (context?.state === "suspended") void context.resume().catch(() => undefined);
 }
 
 function playCountdownAlert() {
@@ -162,6 +162,7 @@ export default function Home() {
   const [customMinutes, setCustomMinutes] = useState("1");
   const [customSeconds, setCustomSeconds] = useState("00");
   const [isReady, setIsReady] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
   const completionHandled = useRef(false);
   const countdownAlertSeconds = useRef<Set<number>>(new Set());
 
@@ -227,51 +228,72 @@ export default function Home() {
   }, [status]);
 
   useEffect(() => {
-    if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
-      const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-      void navigator.serviceWorker.register(`${basePath}/sw.js`).catch(() => undefined);
+    if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
+    if (process.env.NODE_ENV !== "production") {
+      void navigator.serviceWorker.getRegistrations()
+        .then((registrations) => Promise.all(registrations.map((registration) => registration.unregister())))
+        .catch(() => undefined);
+      return;
     }
+
+    const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+    void navigator.serviceWorker.register(`${basePath}/sw.js`).catch(() => undefined);
   }, []);
 
   const startCountdown = useCallback(async (seconds: number) => {
     if (!isReady || status === "running" || !isValidSeconds(seconds)) return;
-    unlockAlertAudio();
-    const startedAt = Date.now();
-    const nextActive = await platform.startCountdown({ durationSeconds: seconds, startedAt });
-    const next = {
-      ...stored,
-      sets: stored.sets + 1,
-      durationSeconds: seconds,
-      active: nextActive,
-      completedAt: null,
-    };
-    setStored(next);
-    setStatus("running");
-    setNow(startedAt);
-    setCustomMinutes(String(Math.floor(seconds / 60)));
-    setCustomSeconds(String(seconds % 60).padStart(2, "0"));
-    saveState(next);
+    setActionError(null);
+    try {
+      unlockAlertAudio();
+      const startedAt = Date.now();
+      const nextActive = await platform.startCountdown({ durationSeconds: seconds, startedAt });
+      const next = {
+        ...stored,
+        sets: stored.sets + 1,
+        durationSeconds: seconds,
+        active: nextActive,
+        completedAt: null,
+      };
+      setStored(next);
+      setStatus("running");
+      setNow(startedAt);
+      setCustomMinutes(String(Math.floor(seconds / 60)));
+      setCustomSeconds(String(seconds % 60).padStart(2, "0"));
+      saveState(next);
+    } catch {
+      setActionError("無法開始倒數，請重新整理頁面後再試。");
+    }
   }, [isReady, platform, status, stored]);
 
   const cancelCountdown = useCallback(async () => {
     if (!active) return;
-    await platform.cancelCountdown(active.id);
-    const next = { ...stored, active: null };
-    setStored(next);
-    setStatus("idle");
-    saveState(next);
+    setActionError(null);
+    try {
+      await platform.cancelCountdown(active.id);
+      const next = { ...stored, active: null };
+      setStored(next);
+      setStatus("idle");
+      saveState(next);
+    } catch {
+      setActionError("無法取消倒數，請重新整理頁面後再試。");
+    }
   }, [active, platform, stored]);
 
   const resetSets = useCallback(async () => {
     if (stored.sets > 0 && !window.confirm("要將目前組數歸零嗎？")) return;
-    if (active) {
-      await platform.cancelCountdown(active.id);
+    setActionError(null);
+    try {
+      if (active) {
+        await platform.cancelCountdown(active.id);
+      }
+      const next = { ...stored, sets: 0, active: null, completedAt: null };
+      setStored(next);
+      setStatus("idle");
+      setNow(Date.now());
+      saveState(next);
+    } catch {
+      setActionError("無法重設組數，請重新整理頁面後再試。");
     }
-    const next = { ...stored, sets: 0, active: null, completedAt: null };
-    setStored(next);
-    setStatus("idle");
-    setNow(Date.now());
-    saveState(next);
   }, [active, platform, stored]);
 
   const submitCustom = (event: React.FormEvent<HTMLFormElement>) => {
@@ -336,6 +358,8 @@ export default function Home() {
             </div>
           ) : null}
         </section>
+
+        {actionError ? <p className="timer-error" role="alert">{actionError}</p> : null}
 
         <section className="control-panel" aria-label="休息時間控制">
           <div className="section-heading">

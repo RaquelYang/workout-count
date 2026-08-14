@@ -5,6 +5,17 @@ export type ActiveCountdown = {
   endsAt: number;
 };
 
+function createCountdownId() {
+  const cryptoApi = globalThis.crypto;
+  if (typeof cryptoApi?.randomUUID === "function") {
+    return cryptoApi.randomUUID();
+  }
+
+  // Some embedded browsers expose neither Web Crypto nor randomUUID. The ID
+  // is only used to identify this local timer, so a unique fallback is enough.
+  return `timer-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
+
 export type PlatformCapabilities = {
   backgroundAlerts: boolean;
   lockScreenCountdown: boolean;
@@ -33,7 +44,7 @@ export const webTimerPlatform: TimerPlatform = {
   },
   async startCountdown({ durationSeconds, startedAt }) {
     return {
-      id: crypto.randomUUID(),
+      id: createCountdownId(),
       durationSeconds,
       startedAt,
       endsAt: startedAt + durationSeconds * 1000,

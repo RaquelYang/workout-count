@@ -15,10 +15,14 @@
 
 * { box-sizing: border-box; }
 
-html { background: var(--background); }
+html {
+  min-height: 100%;
+  background: var(--background);
+}
 
 body {
   margin: 0;
+  min-height: 100%;
   min-width: 320px;
   background: var(--background);
   color: var(--ink);
@@ -31,12 +35,14 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 button:disabled { cursor: not-allowed; opacity: .42; }
 
 .rest-app {
+  width: 100%;
   min-height: 100svh;
+  min-height: 100dvh;
   background:
     radial-gradient(circle at 88% 0%, rgba(197,245,106,.08), transparent 28rem),
     radial-gradient(circle at 0% 74%, rgba(243,165,111,.045), transparent 24rem),
     var(--background);
-  padding: max(22px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+  padding: max(22px, env(safe-area-inset-top)) 18px max(40px, env(safe-area-inset-bottom));
 }
 
 .app-shell { width: min(100%, 720px); margin: 0 auto; }
@@ -114,13 +120,13 @@ h2 { margin-bottom: 0; font-size: 22px; letter-spacing: -.04em; }
 @media (max-width: 430px) and (max-height: 900px) {
   .rest-app {
     padding-top: max(12px, env(safe-area-inset-top));
-    padding-bottom: max(14px, env(safe-area-inset-bottom));
+    padding-bottom: max(40px, env(safe-area-inset-bottom));
   }
 
   .app-shell {
     display: flex;
     flex-direction: column;
-    min-height: calc(100svh - max(12px, env(safe-area-inset-top)) - max(14px, env(safe-area-inset-bottom)));
+    min-height: calc(100svh - max(12px, env(safe-area-inset-top)) - max(40px, env(safe-area-inset-bottom)));
   }
 
   .topbar, .hero-copy, .control-panel, .action-row { flex-shrink: 0; }
@@ -170,11 +176,11 @@ h2 { margin-bottom: 0; font-size: 22px; letter-spacing: -.04em; }
 @media (max-width: 430px) and (max-height: 880px) {
   .rest-app {
     padding-top: max(8px, env(safe-area-inset-top));
-    padding-bottom: max(8px, env(safe-area-inset-bottom));
+    padding-bottom: max(40px, env(safe-area-inset-bottom));
   }
 
   .app-shell {
-    min-height: calc(100svh - max(8px, env(safe-area-inset-top)) - max(8px, env(safe-area-inset-bottom)));
+    min-height: calc(100svh - max(8px, env(safe-area-inset-top)) - max(40px, env(safe-area-inset-bottom)));
   }
 
   .hero-description { display: none; }

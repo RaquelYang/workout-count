@@ -35,7 +35,7 @@ test("ships offline metadata and no disposable starter preview", async () => {
     readFile(new URL("public/manifest.webmanifest", root), "utf8"),
     readFile(new URL("public/sw.js", root), "utf8"),
   ]);
-  assert.match(manifest, /"display":\s*"standalone"/);
+  assert.match(manifest, /"display":\s*"fullscreen"/);
   assert.match(manifest, /"lang":\s*"zh-Hant"/);
   assert.match(serviceWorker, /CACHE_NAME/);
   await assert.rejects(access(new URL("app/_sites-preview", root)));

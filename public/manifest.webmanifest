@@ -4,7 +4,7 @@
   "description": "專注訓練節奏的離線休息倒數計時器。",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#09100e",
   "theme_color": "#0b1110",
   "lang": "zh-Hant",

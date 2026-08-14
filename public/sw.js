@@ -1,4 +1,4 @@
-const CACHE_NAME = "rest-countdown-shell-v1";
+const CACHE_NAME = "rest-countdown-shell-v2";
 const BASE_PATH = new URL("./", self.location).pathname.replace(/\/$/, "");
 const withBasePath = (path) => `${BASE_PATH}${path}`;
 const APP_SHELL = [withBasePath("/"), withBasePath("/manifest.webmanifest"), withBasePath("/icon.svg")];

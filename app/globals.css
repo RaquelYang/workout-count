@@ -116,6 +116,16 @@ h2 { margin-bottom: 0; font-size: 22px; letter-spacing: -.04em; }
     padding-bottom: max(14px, env(safe-area-inset-bottom));
   }
 
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - max(12px, env(safe-area-inset-top)) - max(14px, env(safe-area-inset-bottom)));
+  }
+
+  .topbar, .hero-copy, .control-panel, .action-row { flex-shrink: 0; }
+  .timer-card { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 270px; }
+  .timer-display-wrap { flex: 1 1 190px; }
+
   .hero-copy { padding: 10px 0; }
   .topbar { min-height: 34px; }
   .brand-lockup { gap: 8px; }
@@ -161,12 +171,17 @@ h2 { margin-bottom: 0; font-size: 22px; letter-spacing: -.04em; }
     padding-bottom: max(8px, env(safe-area-inset-bottom));
   }
 
+  .app-shell {
+    min-height: calc(100svh - max(8px, env(safe-area-inset-top)) - max(8px, env(safe-area-inset-bottom)));
+  }
+
   .hero-description { display: none; }
   .timer-display-wrap { min-height: clamp(145px, 21svh, 190px); }
   .timer-card-footer { padding-top: 6px; padding-bottom: 6px; }
-  .control-panel { margin-top: 8px; }
+  .control-panel { margin-top: 13px; }
+  .section-heading { margin-bottom: 10px; }
   .custom-divider { margin-top: 6px; margin-bottom: 6px; }
-  .action-row { margin-top: 8px; }
+  .action-row { margin-top: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

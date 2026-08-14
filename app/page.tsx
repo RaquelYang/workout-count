@@ -284,7 +284,7 @@ export default function Home() {
   };
 
   const formattedSets = useMemo(() => String(stored.sets).padStart(2, "0"), [stored.sets]);
-  const statusLabel = status === "running" ? "休息進行中" : status === "complete" ? "休息結束" : "準備下一組";
+  const statusLabel = status === "running" ? "休息進行中" : status === "complete" ? "休息結束" : null;
 
   return (
     <main className="rest-app">
@@ -312,24 +312,29 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={`timer-card ${status}`} aria-labelledby="timer-heading">
-          <div className="timer-card-topline">
-            <span id="timer-heading">{statusLabel}</span>
-            <div className="sets-summary timer-sets-summary" aria-label={`目前第 ${stored.sets} 組`}>
-              <span className="sets-label">目前組數</span>
-              <strong>{formattedSets}</strong>
-              <span className="sets-caption">SETS</span>
+        <section className={`timer-card ${status}`} aria-label={statusLabel ?? "休息計時器"}>
+          {statusLabel ? (
+            <div className="timer-card-topline">
+              <span>{statusLabel}</span>
             </div>
-          </div>
+          ) : null}
           <div className="timer-display-wrap" style={{ "--progress": `${progress}%` } as React.CSSProperties}>
-            <div className="timer-display" role="timer" aria-live="polite" aria-atomic="true">
-              {formatTime(displaySeconds)}
+            <div className="timer-display-row">
+              <div className="timer-display" role="timer" aria-live="polite" aria-atomic="true">
+                {formatTime(displaySeconds)}
+              </div>
+              <div className="sets-summary timer-sets-summary" aria-label={`目前第 ${stored.sets} 組`}>
+                <span className="sets-label">目前組數</span>
+                <strong>{formattedSets}</strong>
+              </div>
             </div>
           </div>
-          <div className="timer-card-footer">
-            <span>{status === "running" ? "維持節奏，呼吸放慢" : status === "complete" ? "準備好就開始下一組" : "選擇休息時間"}</span>
-            {status === "running" && active ? <span>結束於 {new Date(active.endsAt).toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" })}</span> : null}
-          </div>
+          {status !== "idle" ? (
+            <div className="timer-card-footer">
+              <span>{status === "running" ? "維持節奏，呼吸放慢" : "準備好就開始下一組"}</span>
+              {status === "running" && active ? <span>結束於 {new Date(active.endsAt).toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" })}</span> : null}
+            </div>
+          ) : null}
         </section>
 
         <section className="control-panel" aria-label="休息時間控制">

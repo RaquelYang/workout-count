@@ -23,6 +23,9 @@ test("renders the rest countdown app shell", async () => {
   assert.match(html, /休息倒數/);
   assert.match(html, /目前組數/);
   assert.match(html, /組數 Reset/);
+  assert.doesNotMatch(html, /SETS/);
+  assert.doesNotMatch(html, /準備下一組/);
+  assert.doesNotMatch(html, /選擇休息時間/);
   assert.match(html, /manifest\.webmanifest/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|react-loading-skeleton/i);
 });

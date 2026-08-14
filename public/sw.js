@@ -1,5 +1,7 @@
 const CACHE_NAME = "rest-countdown-shell-v1";
-const APP_SHELL = ["/", "/manifest.webmanifest", "/icon.svg"];
+const BASE_PATH = new URL("./", self.location).pathname.replace(/\/$/, "");
+const withBasePath = (path) => `${BASE_PATH}${path}`;
+const APP_SHELL = [withBasePath("/"), withBasePath("/manifest.webmanifest"), withBasePath("/icon.svg")];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
@@ -22,6 +24,6 @@ self.addEventListener("fetch", (event) => {
         void caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
       }
       return response;
-    }).catch(() => caches.match("/"))),
+    }).catch(() => caches.match(withBasePath("/")))),
   );
 });

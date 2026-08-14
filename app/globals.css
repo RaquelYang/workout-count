@@ -116,48 +116,57 @@ h2 { margin-bottom: 0; font-size: 22px; letter-spacing: -.04em; }
     padding-bottom: max(14px, env(safe-area-inset-bottom));
   }
 
+  .hero-copy { padding: 10px 0; }
   .topbar { min-height: 34px; }
   .brand-lockup { gap: 8px; }
   .brand-mark { width: 25px; height: 25px; }
   .brand-name { font-size: 11px; }
   .brand-subtitle { margin-top: 2px; font-size: 9px; }
   .local-pill { padding: 6px 8px; font-size: 9px; }
-
-  .hero-copy { padding: 10px; }
   .eyebrow { margin-bottom: 6px; font-size: 8px; }
   h1 { margin-bottom: 5px; font-size: 34px; }
   .hero-description { font-size: 12px; line-height: 1.35; }
 
   .timer-card { border-radius: 18px; }
-  .timer-card-topline { padding: 10px 18px; font-size: 10px; }
+  .timer-card-topline { padding: 8px 15px; font-size: 10px; }
   .timer-sets-summary { min-width: 94px; padding-left: 12px; }
   .sets-label, .sets-caption { font-size: 8px; }
   .sets-summary strong { margin: 1px 0; font-size: 30px; }
   .timer-display-wrap { min-height: 190px; }
   .timer-display-wrap::before { width: min(58vw, 220px); }
   .timer-display { margin-top: 8px; font-size: clamp(58px, 16vw, 78px); }
-  .timer-card-footer { padding: 10px 18px; font-size: 10px; }
+  .timer-card-footer { padding: 7px 15px; font-size: 10px; }
 
-  .control-panel { margin-top: 15px; }
-  .section-heading { margin-bottom: 10px; }
+  .control-panel { margin-top: 12px; }
+  .section-heading { margin-bottom: 5px; }
   .section-kicker { margin-bottom: 4px; font-size: 8px; }
   h2 { font-size: 19px; }
   .shortcut-grid { gap: 6px; }
-  .shortcut-button { min-height: 50px; border-radius: 14px; }
+  .shortcut-button { min-height: 56px; border-radius: 12px; }
   .shortcut-button strong { font-size: 20px; }
   .shortcut-button span { font-size: 10px; }
-  .custom-divider { margin: 10px 0; }
+  .custom-divider { margin: 8px 0; }
   .custom-form { gap: 7px; }
   .custom-form label > span { margin-bottom: 4px; font-size: 9px; }
   .custom-form input { padding: 10px; font-size: 18px; }
   .time-colon { padding-bottom: 10px; font-size: 18px; }
-  .custom-form .start-button { min-height: 44px; }
-  .action-row { gap: 8px; margin-top: 14px; }
+  .custom-form .start-button { min-height: 52px; padding-block: 10px; }
+  .action-row { gap: 8px; margin-top: 10px; }
   .secondary-button, .reset-button { min-height: 42px; }
 }
 
 @media (max-width: 430px) and (max-height: 880px) {
+  .rest-app {
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+
   .hero-description { display: none; }
+  .timer-display-wrap { min-height: clamp(145px, 21svh, 190px); }
+  .timer-card-footer { padding-top: 6px; padding-bottom: 6px; }
+  .control-panel { margin-top: 8px; }
+  .custom-divider { margin-top: 6px; margin-bottom: 6px; }
+  .action-row { margin-top: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

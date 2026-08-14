@@ -2,13 +2,14 @@
   "name": "休息倒數｜訓練間歇計時器",
   "short_name": "休息倒數",
   "description": "專注訓練節奏的離線休息倒數計時器。",
-  "start_url": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#09100e",
   "theme_color": "#0b1110",
   "lang": "zh-Hant",
   "orientation": "portrait",
   "icons": [
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
 }

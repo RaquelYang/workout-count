@@ -228,7 +228,8 @@ export default function Home() {
 
   useEffect(() => {
     if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
-      void navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+      const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+      void navigator.serviceWorker.register(`${basePath}/sw.js`).catch(() => undefined);
     }
   }, []);
 

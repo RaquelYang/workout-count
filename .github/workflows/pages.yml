@@ -50,22 +50,24 @@ jobs:
 
       - name: Snapshot homepage
         run: |
-          mkdir -p dist/client/workout-count
-          curl --fail --silent --show-error http://127.0.0.1:4173/workout-count/ > dist/client/workout-count/index.html
-          cp dist/client/workout-count/index.html dist/client/workout-count/404.html
+          curl --fail --silent --show-error http://127.0.0.1:4173/workout-count/ > dist/client/index.html
+          cp dist/client/index.html dist/client/404.html
 
       - name: Add Pages marker
         run: |
           rm -rf pages-artifact
           mkdir -p pages-artifact
           cp -R dist/client/* pages-artifact/
+          if [ -d dist/client/workout-count/_next ]; then
+            cp -R dist/client/workout-count/_next pages-artifact/_next
+            rm -rf pages-artifact/workout-count
+          fi
           touch pages-artifact/.nojekyll
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: pages-artifact
-          include-hidden-files: true
 
   deploy:
     environment:

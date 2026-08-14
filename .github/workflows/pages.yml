@@ -50,9 +50,8 @@ jobs:
 
       - name: Snapshot homepage
         run: |
-          mkdir -p dist/client/workout-count
-          curl --fail --silent --show-error http://127.0.0.1:4173/workout-count/ > dist/client/workout-count/index.html
-          cp dist/client/workout-count/index.html dist/client/workout-count/404.html
+          curl --fail --silent --show-error http://127.0.0.1:4173/workout-count/ > dist/client/index.html
+          cp dist/client/index.html dist/client/404.html
 
       - name: Add Pages marker
         run: touch dist/client/.nojekyll

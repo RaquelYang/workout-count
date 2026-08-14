@@ -309,17 +309,16 @@ export default function Home() {
             <h1 id="page-title">休息倒數</h1>
             <p className="hero-description">把注意力留在訓練，下一組準時開始。</p>
           </div>
-          <div className="sets-summary" aria-label={`目前第 ${stored.sets} 組`}>
-            <span className="sets-label">目前組數</span>
-            <strong>{formattedSets}</strong>
-            <span className="sets-caption">SETS</span>
-          </div>
         </section>
 
         <section className={`timer-card ${status}`} aria-labelledby="timer-heading">
           <div className="timer-card-topline">
             <span id="timer-heading">{statusLabel}</span>
-            <span className="timer-state">{status === "running" ? "NOW" : "READY"}</span>
+            <div className="sets-summary timer-sets-summary" aria-label={`目前第 ${stored.sets} 組`}>
+              <span className="sets-label">目前組數</span>
+              <strong>{formattedSets}</strong>
+              <span className="sets-caption">SETS</span>
+            </div>
           </div>
           <div className="timer-display-wrap" style={{ "--progress": `${progress}%` } as React.CSSProperties}>
             <div className="timer-display" role="timer" aria-live="polite" aria-atomic="true">

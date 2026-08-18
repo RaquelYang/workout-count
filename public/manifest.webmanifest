@@ -1,7 +1,7 @@
 {
   "name": "休息倒數｜訓練間歇計時器",
   "short_name": "休息倒數",
-  "description": "專注訓練節奏的離線休息倒數計時器。",
+  "description": "專注訓練節奏的本機休息倒數計時器。",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

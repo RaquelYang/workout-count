@@ -5,7 +5,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const metadata: Metadata = {
   title: "休息倒數｜訓練間歇計時器",
-  description: "專注訓練節奏的離線休息倒數計時器。",
+  description: "專注訓練節奏的本機休息倒數計時器。",
   manifest: `${basePath}/manifest.webmanifest`,
   icons: {
     icon: `${basePath}/icon.svg`,

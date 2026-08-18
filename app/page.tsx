@@ -229,15 +229,19 @@ export default function Home() {
 
   useEffect(() => {
     if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
-    if (process.env.NODE_ENV !== "production") {
-      void navigator.serviceWorker.getRegistrations()
-        .then((registrations) => Promise.all(registrations.map((registration) => registration.unregister())))
-        .catch(() => undefined);
-      return;
-    }
 
-    const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-    void navigator.serviceWorker.register(`${basePath}/sw.js`).catch(() => undefined);
+    void navigator.serviceWorker.getRegistrations()
+      .then((registrations) => Promise.all(registrations.map((registration) => registration.unregister())))
+      .catch(() => undefined);
+
+    if (!("caches" in window)) return;
+    void window.caches.keys()
+      .then((keys) => Promise.all(
+        keys
+          .filter((key) => key.startsWith("rest-countdown-shell-"))
+          .map((key) => window.caches.delete(key)),
+      ))
+      .catch(() => undefined);
   }, []);
 
   const startCountdown = useCallback(async (seconds: number) => {

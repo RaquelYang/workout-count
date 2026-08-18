@@ -22,6 +22,14 @@
 .DS_Store
 *.pem
 
+# Apple/Xcode local state and signing artifacts
+**/xcuserdata/
+*.xcuserstate
+*.mobileprovision
+*.p12
+DerivedData/
+.swiftpm/
+
 # debug
 npm-debug.log*
 yarn-debug.log*

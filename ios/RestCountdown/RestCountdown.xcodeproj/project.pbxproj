@@ -1,0 +1,563 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000010000000000000001 /* RestCountdownApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000001 /* RestCountdownApp.swift */; };
+		A10000010000000000000002 /* RestTimerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000002 /* RestTimerState.swift */; };
+		A10000010000000000000003 /* TimerScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000003 /* TimerScheduler.swift */; };
+		A10000010000000000000004 /* AlarmKitTimerScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000004 /* AlarmKitTimerScheduler.swift */; };
+		A10000010000000000000005 /* RestTimerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000005 /* RestTimerStore.swift */; };
+		A10000010000000000000006 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000006 /* ContentView.swift */; };
+		A10000010000000000000007 /* RestAlarmMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000007 /* RestAlarmMetadata.swift */; };
+		A10000010000000000000008 /* RestCountdownWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000008 /* RestCountdownWidget.swift */; };
+		A1000001000000000000000A /* RestTimerStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000009 /* RestTimerStateTests.swift */; };
+		A1000001000000000000000B /* RestCountdownWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A2000001000000000000000B /* RestCountdownWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A1000001000000000000000C /* RestTimerStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000000F /* RestTimerStoreTests.swift */; };
+		A1000001000000000000000D /* RestAlarmMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000010 /* RestAlarmMetadata.swift */; };
+		A1000001000000000000000E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000011 /* Assets.xcassets */; };
+		A1000001000000000000000F /* RestCountdownSilence.wav in Resources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000012 /* RestCountdownSilence.wav */; };
+		A10000010000000000000010 /* RestTimerIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000013 /* RestTimerIntents.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A70000010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A30000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A50000010000000000000001;
+			remoteInfo = RestCountdown;
+		};
+		A70000010000000000000002 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A30000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A50000010000000000000002;
+			remoteInfo = RestCountdownWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A40000010000000000000004 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A1000001000000000000000B /* RestCountdownWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A20000010000000000000001 /* RestCountdownApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestCountdownApp.swift; sourceTree = "<group>"; };
+		A20000010000000000000002 /* RestTimerState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestTimerState.swift; sourceTree = "<group>"; };
+		A20000010000000000000003 /* TimerScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerScheduler.swift; sourceTree = "<group>"; };
+		A20000010000000000000004 /* AlarmKitTimerScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmKitTimerScheduler.swift; sourceTree = "<group>"; };
+		A20000010000000000000005 /* RestTimerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestTimerStore.swift; sourceTree = "<group>"; };
+		A20000010000000000000006 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A20000010000000000000007 /* RestAlarmMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestAlarmMetadata.swift; sourceTree = "<group>"; };
+		A20000010000000000000008 /* RestCountdownWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestCountdownWidget.swift; sourceTree = "<group>"; };
+		A20000010000000000000009 /* RestTimerStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestTimerStateTests.swift; sourceTree = "<group>"; };
+		A2000001000000000000000A /* RestCountdown.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RestCountdown.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2000001000000000000000B /* RestCountdownWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = RestCountdownWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2000001000000000000000C /* RestCountdownTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RestCountdownTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2000001000000000000000D /* RestCountdown/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = RestCountdown/Info.plist; sourceTree = "<group>"; };
+		A2000001000000000000000E /* RestCountdownWidget/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = RestCountdownWidget/Info.plist; sourceTree = "<group>"; };
+		A2000001000000000000000F /* RestTimerStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestTimerStoreTests.swift; sourceTree = "<group>"; };
+		A20000010000000000000010 /* RestAlarmMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestAlarmMetadata.swift; sourceTree = "<group>"; };
+		A20000010000000000000011 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A20000010000000000000012 /* RestCountdownSilence.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = RestCountdownSilence.wav; sourceTree = "<group>"; };
+		A20000010000000000000013 /* RestTimerIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestTimerIntents.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A40000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A40000010000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A40000010000000000000003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A60000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				A60000010000000000000002 /* RestCountdown */,
+				A60000010000000000000003 /* RestCountdownWidget */,
+				A60000010000000000000004 /* RestCountdownTests */,
+				A60000010000000000000005 /* 	 */,
+				A6000001000000000000000B /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		A60000010000000000000002 /* RestCountdown */ = {
+			isa = PBXGroup;
+			children = (
+				A20000010000000000000001 /* RestCountdownApp.swift */,
+				A20000010000000000000011 /* Assets.xcassets */,
+				A20000010000000000000012 /* RestCountdownSilence.wav */,
+				A60000010000000000000006 /* Shared */,
+				A60000010000000000000007 /* Services */,
+				A60000010000000000000008 /* Views */,
+				A60000010000000000000009 /* Models */,
+				A2000001000000000000000D /* RestCountdown/Info.plist */,
+			);
+			path = RestCountdown;
+			sourceTree = "<group>";
+		};
+		A60000010000000000000003 /* RestCountdownWidget */ = {
+			isa = PBXGroup;
+			children = (
+				A20000010000000000000008 /* RestCountdownWidget.swift */,
+				A2000001000000000000000E /* RestCountdownWidget/Info.plist */,
+				A20000010000000000000010 /* RestAlarmMetadata.swift */,
+			);
+			path = RestCountdownWidget;
+			sourceTree = "<group>";
+		};
+		A60000010000000000000004 /* RestCountdownTests */ = {
+			isa = PBXGroup;
+			children = (
+				A20000010000000000000009 /* RestTimerStateTests.swift */,
+				A2000001000000000000000F /* RestTimerStoreTests.swift */,
+			);
+			path = RestCountdownTests;
+			sourceTree = "<group>";
+		};
+		A60000010000000000000005 /* 	 */ = {
+			isa = PBXGroup;
+			children = (
+				A2000001000000000000000A /* RestCountdown.app */,
+				A2000001000000000000000B /* RestCountdownWidget.appex */,
+				A2000001000000000000000C /* RestCountdownTests.xctest */,
+			);
+			name = "	";
+			sourceTree = "<group>";
+		};
+		A60000010000000000000006 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				A20000010000000000000007 /* RestAlarmMetadata.swift */,
+				A20000010000000000000013 /* RestTimerIntents.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		A60000010000000000000007 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A20000010000000000000003 /* TimerScheduler.swift */,
+				A20000010000000000000004 /* AlarmKitTimerScheduler.swift */,
+				A20000010000000000000005 /* RestTimerStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A60000010000000000000008 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A20000010000000000000006 /* ContentView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A60000010000000000000009 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A20000010000000000000002 /* RestTimerState.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		A6000001000000000000000B /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A50000010000000000000001 /* RestCountdown */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A80000010000000000000001 /* Build configuration list for PBXNativeTarget "RestCountdown" */;
+			buildPhases = (
+				A90000010000000000000001 /* Sources */,
+				A40000010000000000000001 /* Frameworks */,
+				AA0000010000000000000001 /* Resources */,
+				A40000010000000000000004 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A70000010000000000000004 /* PBXTargetDependency */,
+			);
+			name = RestCountdown;
+			productName = RestCountdown;
+			productReference = A2000001000000000000000A /* RestCountdown.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A50000010000000000000002 /* RestCountdownWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A80000010000000000000002 /* Build configuration list for PBXNativeTarget "RestCountdownWidget" */;
+			buildPhases = (
+				A90000010000000000000002 /* Sources */,
+				A40000010000000000000002 /* Frameworks */,
+				AA0000010000000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RestCountdownWidget;
+			productName = RestCountdownWidget;
+			productReference = A2000001000000000000000B /* RestCountdownWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		A50000010000000000000003 /* RestCountdownTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A80000010000000000000003 /* Build configuration list for PBXNativeTarget "RestCountdownTests" */;
+			buildPhases = (
+				A90000010000000000000003 /* Sources */,
+				A40000010000000000000003 /* Frameworks */,
+				AA0000010000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A70000010000000000000003 /* PBXTargetDependency */,
+			);
+			name = RestCountdownTests;
+			productName = RestCountdownTests;
+			productReference = A2000001000000000000000C /* RestCountdownTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A30000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1600;
+				ORGANIZATIONNAME = REST;
+				TargetAttributes = {
+					A50000010000000000000001 = {
+						CreatedOnToolsVersion = 1600;
+					};
+					A50000010000000000000002 = {
+						CreatedOnToolsVersion = 1600;
+					};
+					A50000010000000000000003 = {
+						CreatedOnToolsVersion = 1600;
+						TestTargetID = A50000010000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = A80000010000000000000004 /* Build configuration list for PBXProject "RestCountdown" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A60000010000000000000001;
+			productRefGroup = A60000010000000000000005 /* 	 */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A50000010000000000000001 /* RestCountdown */,
+				A50000010000000000000002 /* RestCountdownWidget */,
+				A50000010000000000000003 /* RestCountdownTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA0000010000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000001000000000000000E /* Assets.xcassets in Resources */,
+				A1000001000000000000000F /* RestCountdownSilence.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000010000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000010000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A90000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000001 /* RestCountdownApp.swift in Sources */,
+				A10000010000000000000002 /* RestTimerState.swift in Sources */,
+				A10000010000000000000003 /* TimerScheduler.swift in Sources */,
+				A10000010000000000000004 /* AlarmKitTimerScheduler.swift in Sources */,
+				A10000010000000000000005 /* RestTimerStore.swift in Sources */,
+				A10000010000000000000006 /* ContentView.swift in Sources */,
+				A10000010000000000000007 /* RestAlarmMetadata.swift in Sources */,
+				A10000010000000000000010 /* RestTimerIntents.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A90000010000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000008 /* RestCountdownWidget.swift in Sources */,
+				A1000001000000000000000D /* RestAlarmMetadata.swift in Sources */,
+				A10000010000000000000010 /* RestTimerIntents.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A90000010000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000001000000000000000A /* RestTimerStateTests.swift in Sources */,
+				A1000001000000000000000C /* RestTimerStoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A70000010000000000000003 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A50000010000000000000001 /* RestCountdown */;
+			targetProxy = A70000010000000000000001 /* PBXContainerItemProxy */;
+		};
+		A70000010000000000000004 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A50000010000000000000002 /* RestCountdownWidget */;
+			targetProxy = A70000010000000000000002 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		AB0000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NB692W2DP6;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RestCountdown/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.raquelyang.restcountdown;
+				CODE_SIGN_ENTITLEMENTS = RestCountdown/RestCountdown.entitlements;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		AB0000010000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NB692W2DP6;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RestCountdown/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.raquelyang.restcountdown;
+				CODE_SIGN_ENTITLEMENTS = RestCountdown/RestCountdown.entitlements;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		AB0000010000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NB692W2DP6;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RestCountdownWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.raquelyang.restcountdown.widget;
+				CODE_SIGN_ENTITLEMENTS = RestCountdownWidget/RestCountdownWidget.entitlements;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		AB0000010000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NB692W2DP6;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RestCountdownWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.raquelyang.restcountdown.widget;
+				CODE_SIGN_ENTITLEMENTS = RestCountdownWidget/RestCountdownWidget.entitlements;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		AB0000010000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.raquelyang.restcountdown.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RestCountdown.app/RestCountdown";
+			};
+			name = Debug;
+		};
+		AB0000010000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.raquelyang.restcountdown.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RestCountdown.app/RestCountdown";
+			};
+			name = Release;
+		};
+		AB0000010000000000000007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		AB0000010000000000000008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A80000010000000000000001 /* Build configuration list for PBXNativeTarget "RestCountdown" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB0000010000000000000001 /* Debug */,
+				AB0000010000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	A80000010000000000000002 /* Build configuration list for PBXNativeTarget "RestCountdownWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB0000010000000000000003 /* Debug */,
+				AB0000010000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A80000010000000000000003 /* Build configuration list for PBXNativeTarget "RestCountdownTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB0000010000000000000005 /* Debug */,
+				AB0000010000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A80000010000000000000004 /* Build configuration list for PBXProject "RestCountdown" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB0000010000000000000007 /* Debug */,
+				AB0000010000000000000008 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A30000010000000000000001 /* Project object */;
+}

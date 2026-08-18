@@ -30,13 +30,12 @@ test("renders the rest countdown app shell", async () => {
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|react-loading-skeleton/i);
 });
 
-test("ships offline metadata and no disposable starter preview", async () => {
-  const [manifest, serviceWorker] = await Promise.all([
-    readFile(new URL("public/manifest.webmanifest", root), "utf8"),
-    readFile(new URL("public/sw.js", root), "utf8"),
+test("ships app metadata and no service worker", async () => {
+  const manifest = await readFile(new URL("public/manifest.webmanifest", root), "utf8");
+  await Promise.all([
+    assert.rejects(access(new URL("public/sw.js", root))),
   ]);
   assert.match(manifest, /"display":\s*"fullscreen"/);
   assert.match(manifest, /"lang":\s*"zh-Hant"/);
-  assert.match(serviceWorker, /CACHE_NAME/);
   await assert.rejects(access(new URL("app/_sites-preview", root)));
 });
